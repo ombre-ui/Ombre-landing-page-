@@ -90,16 +90,18 @@
 }
 
 /* The two corner buttons: small, quiet, always there.
-   They look small, but an invisible larger area around each one keeps
-   them easy to tap. */
+   The visible disc stays understated (1.75rem), but an invisible 44 x 44px
+   area centred on it (the ::after below) is the real click / tap target.
+   The corner offsets are sized so that whole 44px area sits inside the
+   hero, where overflow: hidden would otherwise clip it. */
 .hero__corner {
   position: absolute;
-  bottom: clamp(0.6rem, 2vw, 1.25rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.75rem;
+  height: 1.75rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -108,25 +110,30 @@
   color: var(--text-on-dark);
   opacity: 0.8;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     opacity 300ms var(--ease-soft),
     color 300ms var(--ease-soft),
     transform 400ms var(--ease-soft);
 }
 
+/* Invisible hit area: never smaller than 44 x 44px, centred on the disc */
 .hero__corner::after {
   content: '';
   position: absolute;
-  inset: -0.7rem;
-  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
+  transform: translate(-50%, -50%);
 }
 
 .hero__corner--left {
-  left: clamp(0.6rem, 2vw, 1.25rem);
+  left: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .hero__corner--right {
-  right: clamp(0.6rem, 2vw, 1.25rem);
+  right: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .hero__corner:hover {
@@ -135,15 +142,16 @@
   transform: scale(1.1);
 }
 
+/* Keyboard focus: a clear champagne ring, set a little off the disc */
 .hero__corner:focus-visible {
-  outline: 1px solid var(--champagne-hover);
-  outline-offset: 3px;
+  outline: 2px solid var(--champagne-hover);
+  outline-offset: 4px;
   opacity: 1;
 }
 
 .hero__corner svg {
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.875rem;
+  height: 0.875rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -157,13 +165,13 @@
 }
 
 .hero--band .hero__corner {
-  bottom: 0.5rem;
+  bottom: 0.75rem;
 }
 
 .hero--band .hero__corner--left {
-  left: 0.5rem;
+  left: 0.75rem;
 }
 
 .hero--band .hero__corner--right {
-  right: 0.5rem;
+  right: 0.75rem;
 }
